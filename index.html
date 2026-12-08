@@ -233,6 +233,16 @@ body.lendo #glints{opacity:1}
 .end-ecg.in path{animation:draw 3s ease forwards .4s}
 @media(max-width:420px){.paper{padding:70px 34px 80px}.letter{font-size:20px}.slot{width:36px;height:46px;font-size:28px}.row{gap:5px}}
 
+.resp{display:flex;flex-direction:column;align-items:center;gap:14px;margin:34px 0 6px}
+.wa-sim{font-family:var(--script);font-weight:700;font-size:25px;color:#fff;background:linear-gradient(135deg,#e2445f,#a3161f);padding:14px 26px;border-radius:999px;box-shadow:0 6px 0 var(--wine),0 10px 24px rgba(163,22,31,.35);transition:transform .12s,box-shadow .12s}
+.resp.in .wa-sim{animation:beat 1.8s ease-in-out 1.2s infinite}
+.wa-sim:active{transform:translateY(4px);box-shadow:0 2px 0 var(--wine)}
+.wa-pensar{font-family:var(--script);font-size:19px;color:var(--letter);background:none;border:0;text-decoration:underline;text-underline-offset:4px;opacity:.75;padding:6px 12px}
+#fim{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#14040a;color:#ffd6e8;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 1.4s}
+#fim.on{opacity:1;visibility:visible}
+#fim .h{font-size:64px;color:#ff468c;animation:beat 1.6s ease-in-out infinite}
+#fim p{font-family:var(--script);font-size:30px;margin:0}
+#fim small{font-family:var(--ui);font-size:14px;opacity:.6}
 .burst{position:fixed;font-size:26px;pointer-events:none;z-index:9;animation:burst 2s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){#marq div,#floaters i{animation:none}}
@@ -250,6 +260,7 @@ body.lendo #glints{opacity:1}
   </filter>
   <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 5.3 3.3 1.7-2 3.1-3.3 5.3-3.3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
 </svg>
+<div id="fim" aria-live="polite"><div class="h">♥</div><p>Obrigado por leres até ao fim</p><small>a abrir o WhatsApp…</small></div>
 <div id="floaters"></div>
 <div id="bgl" aria-hidden="true"></div>
 <div id="marq" aria-hidden="true"></div>
@@ -357,6 +368,10 @@ body.lendo #glints{opacity:1}
       <p class="sign rv">Com amor e carinho,<br>Yassin Sulemane</p>
       <p class="love rv">Te amo, Narriguda ♡</p>
       <svg class="end-ecg rv" viewBox="0 0 300 62" aria-hidden="true"><path pathLength="1" d="M0 34 H70 l5 -7 l5 7 H100 l6 -28 l8 48 l6 -30 l4 10 H176 C176 16 196 10 200 24 C204 10 224 16 224 34 C224 46 210 52 200 60 C190 52 176 46 176 34 M224 34 H300"/></svg>
+      <div class="resp rv">
+        <button class="wa-sim" type="button" onclick="responder(this,'Eu também te amo, Yassin ♡')">💌 Eu também te amo, Yassin</button>
+        <button class="wa-pensar" type="button" onclick="responder(this,'Preciso de pensar um pouco, Yassin… ♡')">Preciso de pensar…</button>
+      </div>
 
     </div>
   </div>
@@ -691,7 +706,6 @@ document.addEventListener('pointerdown',e=>{
     f.appendChild(h);
   }
 })();
-}
 
 /* papel rasgado desenhado uma vez (em vez de filtro ao vivo) */
 (function(){
@@ -735,6 +749,18 @@ document.addEventListener('pointerdown',e=>{
   let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(P.offsetWidth!==lastW){ P.classList.remove('baked'); bake(); } },300); });
   window.__bakePaper=bake;
 })();
+
+/* ---------- resposta pelo WhatsApp ---------- */
+const WA='258877555340';
+window.responder=function(btn,txt){
+  if(document.body.classList.contains('fim')) return; document.body.classList.add('fim');
+  popHearts(btn); try{ rain(btn.closest('.resp')); }catch(e){}
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+  document.querySelectorAll('audio').forEach(au=>{ if(au.paused) return; try{ au.volume; }catch(e){} let v=au.volume; const st=setInterval(()=>{ v-=.06; try{au.volume=Math.max(0,v);}catch(e){} if(v<=0){ clearInterval(st); au.pause(); } },120); setTimeout(()=>au.pause(),2600); });
+  setTimeout(()=>{ $('fim').classList.add('on'); },900);
+  setTimeout(()=>{ location.href=url; },3400);
+};
+}
 </script>
 </body>
 </html>

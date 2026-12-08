@@ -237,7 +237,8 @@ body.lendo #glints{opacity:1}
 .wa-sim{font-family:var(--script);font-weight:700;font-size:25px;color:#fff;background:linear-gradient(135deg,#e2445f,#a3161f);padding:14px 26px;border-radius:999px;box-shadow:0 6px 0 var(--wine),0 10px 24px rgba(163,22,31,.35);transition:transform .12s,box-shadow .12s}
 .resp.in .wa-sim{animation:beat 1.8s ease-in-out 1.2s infinite}
 .wa-sim:active{transform:translateY(4px);box-shadow:0 2px 0 var(--wine)}
-.wa-pensar{font-family:var(--script);font-size:19px;color:var(--letter);background:none;border:0;text-decoration:underline;text-underline-offset:4px;opacity:.75;padding:6px 12px}
+.wa-nao{font-family:var(--script);font-weight:700;font-size:20px;color:var(--letter);background:rgba(255,255,255,.35);border:2px solid var(--rose-d);padding:10px 22px;border-radius:999px;max-width:92%;transition:transform .12s}
+.wa-nao:active{transform:scale(.97)}
 #fim{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#14040a;color:#ffd6e8;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 1.4s}
 #fim.on{opacity:1;visibility:visible}
 #fim .h{font-size:64px;color:#ff468c;animation:beat 1.6s ease-in-out infinite}
@@ -370,7 +371,7 @@ body.lendo #glints{opacity:1}
       <svg class="end-ecg rv" viewBox="0 0 300 62" aria-hidden="true"><path pathLength="1" d="M0 34 H70 l5 -7 l5 7 H100 l6 -28 l8 48 l6 -30 l4 10 H176 C176 16 196 10 200 24 C204 10 224 16 224 34 C224 46 210 52 200 60 C190 52 176 46 176 34 M224 34 H300"/></svg>
       <div class="resp rv">
         <button class="wa-sim" type="button" onclick="responder(this,'Eu também te amo, Yassin ♡')">💌 Eu também te amo, Yassin</button>
-        <button class="wa-pensar" type="button" onclick="responder(this,'Preciso de pensar um pouco, Yassin… ♡')">Preciso de pensar…</button>
+        <button class="wa-nao" type="button" onclick="responder(this,'Se afaste, que eu não sinto mesmo por si.')">Se afaste, que eu não sinto mesmo por si</button>
       </div>
 
     </div>
@@ -751,6 +752,7 @@ document.addEventListener('pointerdown',e=>{
 })();
 
 /* ---------- resposta pelo WhatsApp ---------- */
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !document.body.classList.contains('fim') && atual && atual.paused && !mudo){ const p=atual.play(); if(p&&p.catch) p.catch(()=>{}); } });
 const WA='258877555340';
 window.responder=function(btn,txt){
   if(document.body.classList.contains('fim')) return; document.body.classList.add('fim');
